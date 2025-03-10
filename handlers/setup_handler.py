@@ -5,7 +5,6 @@ import os
 
 import utils.debugger
 from app.external_connections.postgres import POSTGRES
-from app.external_connections.xano import XANO_CLIENT
 
 router = Router()
 

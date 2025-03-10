@@ -2,7 +2,6 @@ from enum import Enum
 
 import requests
 import json
-from app.external_connections.xano import XANO_CLIENT, XanoShop
 
 class PG_TRX_STATUS(Enum):
     COMPLETED = "COMPLETED"
