@@ -12,7 +12,6 @@ router = Router()
 
 @router.message()
 async def detect_message(message: Message):
-    TIME_DEBUGGER.debug_time("start")
     # try:
     raw_text = None
     if message.caption != None:
@@ -44,4 +43,3 @@ async def detect_message(message: Message):
     if state_machine_success == False:
         print(f"State machine: FALSE. Chat: {message.chat.id}, Trx_id: {transaction_id}")
         return
-    TIME_DEBUGGER.debug_time("finish")
