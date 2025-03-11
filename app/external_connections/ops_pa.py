@@ -38,28 +38,22 @@ def check_status(shop_api_key:str, trx_id:str) -> PGAnswer | None:
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {shop_api_key}'
     }
+    response = requests.request("GET", url, headers=headers, data=payload)
+    data_raw = response.text
 
-    try:
-        response = requests.request("GET", url, headers=headers, data=payload)
-        data_raw = response.text
+    data = json.loads(data_raw)
+    status = int(data.get('status', 0))
 
-        data = json.loads(data_raw)
-        status = int(data.get('status', 0))
-
-        if status == 200 and 'result' in data:
-            result = data['result']
-            answer = PGAnswer(
-                trx_id=result.get('id'),
-                state=result.get('state'),
-                paymentType=result.get('paymentType'),
-                paymentMethod=result.get('paymentMethod', None),  # None, если нет ключа
-                terminal=result.get('terminalName') or None  # None, если null или пусто
-            )
-        else:
-            answer = None
-
-    except (requests.RequestException, json.JSONDecodeError, KeyError, TypeError, ValueError) as e:
-        print(f"[ERROR] Ошибка при выполнении запроса или обработке данных: {e}")
+    if status == 200 and 'result' in data:
+        result = data['result']
+        answer = PGAnswer(
+            trx_id=result.get('id'),
+            state=result.get('state'),
+            paymentType=result.get('paymentType'),
+            paymentMethod=result.get('paymentMethod', None),  # None, если нет ключа
+            terminal=result.get('terminalName') or None  # None, если null или пусто
+        )
+    else:
         answer = None
 
     return answer
