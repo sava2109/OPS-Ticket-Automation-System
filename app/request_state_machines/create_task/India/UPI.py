@@ -57,11 +57,24 @@ async def state_PENDING(message: Message, trx_details: PGAnswer, shop: PostgresS
             return success
     print(f"Terminal: {terminal_id}. Not found in states")
 async def state_CANCELLED(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
-    await message.reply(f"{message_full_text}\n"
-                        f"Transaction status: CANCELLED.\n"
-                        "The specified transaction had not gone to the bank and had been closed\n"
-                        "May you doublecheck for other customer transactions and send new ticket?")
-    return True
+    if len(trx_details.terminal) < 1:
+        await message.reply(f"{message_full_text}\n"
+                            f"Transaction status: CANCELLED.\n"
+                            "The specified transaction had not gone to the bank and had been closed\n"
+                            "May you doublecheck for other customer transactions and send new ticket?")
+        return True
+    else:
+        terminal_id = trx_details.terminal.split('_')[-1]
+        match int(terminal_id):
+            case 666:
+                success = await apm666.beh_send_auto_ticket(message, trx_details, shop, message_full_text)
+                return success
+            case 701:
+                success = await apm701.beh_send_auto_ticket(message, trx_details, shop, message_full_text)
+                return success
+            case 704:
+                success = await apm704.beh_send_auto_ticket(message, trx_details, shop, message_full_text)
+                return success
 async def state_CHECKOUT(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
     await message.reply(f"{message_full_text}\n"
                         f"Transaction status: CHECKOUT.\n"
