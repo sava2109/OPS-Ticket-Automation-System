@@ -57,7 +57,9 @@ async def state_PENDING(message: Message, trx_details: PGAnswer, shop: PostgresS
             return success
     print(f"Terminal: {terminal_id}. Not found in states")
 async def state_CANCELLED(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
-    if trx_details.terminal == None:
+    print(f"trx_details.terminal\n"
+          f"{trx_details.terminal is None}")
+    if trx_details.terminal is None:
         await message.reply(f"{message_full_text}\n\n"
                             f"Transaction status: CANCELLED.\n"
                             "The specified transaction had not gone to the bank and had been closed\n"
