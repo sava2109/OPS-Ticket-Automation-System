@@ -24,7 +24,7 @@ async def check_trx(ticket_data: PostgresTicketRequest, bot) -> None:
 
         # Answer in merchant chat
         await bot.set_message_reaction(chat_id=shop_data.support_chat_id, message_id=ticket_data.shop_message_id, reaction=[ReactionTypeEmoji(emoji="👍")])
-        await bot.send_message(chat_id=shop_data.support_chat_id, text=f"n{ticket_data.message_full_text}\n\nNew transaction status: COMPLETED", reply_to_message_id=ticket_data.shop_message_id)
+        await bot.send_message(chat_id=shop_data.support_chat_id, text=f"{ticket_data.message_full_text}\n\nNew transaction status: COMPLETED", reply_to_message_id=ticket_data.shop_message_id)
         # TASK: close clickup
         #await CLICKUP_CLIENT.update_task_status(ticket_data.cu_task_id, CU_TaskStatus.COMPLETE)
         return
