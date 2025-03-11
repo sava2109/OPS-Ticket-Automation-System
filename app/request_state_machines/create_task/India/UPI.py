@@ -26,7 +26,7 @@ async def run_state(message: Message, trx_details: PGAnswer, shop: PostgresShop,
 
 async def state_COMPLETED(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
     await message.react(reaction=[ReactionTypeEmoji(emoji="👍")])
-    await message.reply(f"{message_full_text}\n"
+    await message.reply(f"{message_full_text}\n\n"
                         f"Transaction status: COMPLETED.")
     return True
 async def state_DECLINED(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
@@ -58,7 +58,7 @@ async def state_PENDING(message: Message, trx_details: PGAnswer, shop: PostgresS
     print(f"Terminal: {terminal_id}. Not found in states")
 async def state_CANCELLED(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
     if len(trx_details.terminal) < 1:
-        await message.reply(f"{message_full_text}\n"
+        await message.reply(f"{message_full_text}\n\n"
                             f"Transaction status: CANCELLED.\n"
                             "The specified transaction had not gone to the bank and had been closed\n"
                             "May you doublecheck for other customer transactions and send new ticket?")
@@ -76,7 +76,7 @@ async def state_CANCELLED(message: Message, trx_details: PGAnswer, shop: Postgre
                 success = await apm704.beh_send_auto_ticket(message, trx_details, shop, message_full_text)
                 return success
 async def state_CHECKOUT(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
-    await message.reply(f"{message_full_text}\n"
+    await message.reply(f"{message_full_text}\n\n"
                         f"Transaction status: CHECKOUT.\n"
                         "The specified transaction by this ID has not gone to the bank yet\n"
                         "May you doublecheck for other customer transactions and send new ticket?")

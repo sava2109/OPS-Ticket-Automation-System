@@ -35,13 +35,13 @@ async def beh_send_auto_ticket(message: Message, trx_details: PGAnswer, shop: Po
     await message.bot.download_file(file.file_path, file_local_path)
 
     # cu_data = await CLICKUP_CLIENT.create_auto_task(list_id=provider.cu_list_id, attachment=file_local_path,
-    #                                              pg_trx_id=trx_details.trx_id)
+    #                                               pg_trx_id=trx_details.trx_id)
 
     db_ticket_request_success = POSTGRES.create_new_ticket_request(trx_id=trx_details.trx_id, shop_data=shop,
                                                                 shop_mes_id=message.message_id,
                                                                 provider_data=provider,
                                                                 provider_mes_id=prov_mes.message_id,
-                                                                cu_task_id=cu_data['id'], is_manual_ticket=False,
+                                                                cu_task_id=0, is_manual_ticket=False,
                                                                 message_full_text=message_full_text)
     await message.react(reaction=[ReactionTypeEmoji(emoji="👀")])
     return db_ticket_request_success
