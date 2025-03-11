@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from handlers.transaction_handler import router as transaction_router
 from handlers.setup_handler import router as setup_router
 
-from app.trx_state_machines.trx_state_machine import TRX_STATE_MACHINE, Trx_State_Machine
+from app.trx_state_machines.trx_state_machine import Trx_State_Machine
 
 async def main():
     print("<DONE> Init: Init")
