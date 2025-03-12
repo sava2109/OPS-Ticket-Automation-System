@@ -342,5 +342,27 @@ class Postgres:
 
         return True
 
+    def get_websocket_setting(self, setting_name:str):
+        # Подключение к базе данных
+        conn = psycopg2.connect(
+            dbname=os.getenv('ESQL_MAIN_DB'),
+            user=os.getenv('ESQL_USER'),
+            password=os.getenv('ESQL_PASS'),
+            host=os.getenv('ESQL_HOST'),
+            port=os.getenv('ESQL_PORT')
+        )
+
+        cur = conn.cursor()
+        table_name = os.getenv("ESQL_TABLE_WEBHOOKSETTINGS")
+        cur.execute(f"""
+            SELECT value FROM ONLY {table_name}
+            WHERE field = '{setting_name}'
+        """)
+
+        result = cur.fetchone()
+
+        cur.close()
+        conn.close()
+        return result[0]
 
 POSTGRES = Postgres()
