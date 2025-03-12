@@ -1,6 +1,7 @@
 from enum import Enum
 
 import requests
+import httpx
 import json
 
 class PG_TRX_STATUS(Enum):
@@ -29,31 +30,35 @@ class PGAnswer:
         self.terminal = terminal
 
 
-def check_status(shop_api_key:str, trx_id:str) -> PGAnswer | None:
-    if shop_api_key == None:
+async def check_status(shop_api_key: str, trx_id: str) -> PGAnswer | None:
+    if shop_api_key is None:
         return None
+
     url = f"https://app.inops.net/api/v1/payments/{trx_id}"
-    payload = ""
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {shop_api_key}'
     }
-    response = requests.request("GET", url, headers=headers, data=payload)
-    data_raw = response.text
 
-    data = json.loads(data_raw)
-    status = int(data.get('status', 0))
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=headers)
+            data = response.json()
 
-    if status == 200 and 'result' in data:
-        result = data['result']
-        answer = PGAnswer(
-            trx_id=result.get('id'),
-            state=result.get('state'),
-            paymentType=result.get('paymentType'),
-            paymentMethod=result.get('paymentMethod', None),  # None, если нет ключа
-            terminal=result.get('terminalName') or None  # None, если null или пусто
-        )
-    else:
-        answer = None
+        status = int(data.get('status', 0))
 
-    return answer
+        if status == 200 and 'result' in data:
+            result = data['result']
+            return PGAnswer(
+                trx_id=result.get('id'),
+                state=result.get('state'),
+                paymentType=result.get('paymentType'),
+                paymentMethod=result.get('paymentMethod', None),
+                terminal=result.get('terminalName') or None
+            )
+        else:
+            return None
+
+    except Exception as e:
+        print(f"[check_status] Error: {e}")
+        return None

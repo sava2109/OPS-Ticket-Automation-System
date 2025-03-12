@@ -1,10 +1,9 @@
 from aiogram import Router
-from aiogram.types import Message, ReactionTypeEmoji
+from aiogram.types import Message
 
-from utils.debugger import TIME_DEBUGGER
-from utils.validators import validate_transaction_id
+from app.utils.validators import validate_transaction_id
 
-import app.request_state_machines.request_state_machine as state_machine
+import bot.request_state_machines.request_state_machine as state_machine
 
 from app.external_connections.postgres import POSTGRES, PostgresShop
 
@@ -12,7 +11,6 @@ router = Router()
 
 @router.message()
 async def detect_message(message: Message):
-    # try:
     raw_text = None
     if message.caption != None:
         raw_text = str(message.caption)
@@ -31,7 +29,6 @@ async def detect_message(message: Message):
 
     if transaction_id == None:
         return
-
     # Checker: is chat register
     shops_answer:list[PostgresShop] = POSTGRES.get_shops_by_support_chat_id(message.chat.id)
     if shops_answer == None:

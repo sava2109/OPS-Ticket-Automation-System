@@ -3,7 +3,7 @@ from aiogram.filters import Command
 
 import os
 
-import utils.debugger
+import app.utils.debugger
 from app.external_connections.postgres import POSTGRES
 
 router = Router()
@@ -20,19 +20,19 @@ async def get_chat_id(message: types.Message):
 
 @router.message(Command("createapikey"))
 async def createapikey(message: types.Message):
-    utils.debugger.TIME_DEBUGGER.debug_time("start")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("start")
     POSTGRES.create_shop_api_key("1xbet_India", 0, "Ld0S5Egl2e5ERhPy7f54XHtpAlsAUY34")
-    utils.debugger.TIME_DEBUGGER.debug_time("finish")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("finish")
 
 @router.message(Command("createshop"))
 async def createshop(message: types.Message):
-    utils.debugger.TIME_DEBUGGER.debug_time("start")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("start")
     POSTGRES.create_shop("1win", "1win_India", -1002149645514, 2)
     POSTGRES.create_shop("1xbet", "1xbet_India", -1002289834936, 3)
-    utils.debugger.TIME_DEBUGGER.debug_time("finish")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("finish")
 
 @router.message(Command("createprovider"))
 async def createprovider(message: types.Message):
-    utils.debugger.TIME_DEBUGGER.debug_time("start")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("start")
     POSTGRES.create_provider("Pay2M", "UPI_701", 701, 901804306790, -1002278906788)
-    utils.debugger.TIME_DEBUGGER.debug_time("finish")
+    app.utils.debugger.TIME_DEBUGGER.debug_time("finish")

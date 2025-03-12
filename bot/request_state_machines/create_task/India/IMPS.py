@@ -1,9 +1,9 @@
 from aiogram.types import Message, ReactionTypeEmoji
 
-from app.external_connections.ops_pa import PGAnswer, PG_PAYMENT_TYPE, PG_TRX_STATUS
-from app.external_connections.postgres import POSTGRES, PostgresShop
-import app.request_state_machines.create_task.India.UPI_IMPS_701 as apm701
-import app.request_state_machines.create_task.India.UPI_IMPS_666 as apm666
+from app.external_connections.ops_pa import PGAnswer, PG_TRX_STATUS
+from app.external_connections.postgres import PostgresShop
+import bot.request_state_machines.create_task.India.UPI_IMPS_701 as apm701
+import bot.request_state_machines.create_task.India.UPI_IMPS_666 as apm666
 async def run_state(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
     match trx_details.state:
         case PG_TRX_STATUS.COMPLETED.value:

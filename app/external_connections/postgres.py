@@ -58,9 +58,9 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = """
-                INSERT INTO shops (merchant_name, shop_name, support_chat_id, pg_api_key_id)
+        table_name = os.getenv("ESQL_TABLE_SHOPS")
+        query = f"""
+                INSERT INTO {table_name} (merchant_name, shop_name, support_chat_id, pg_api_key_id)
                 VALUES (%s, %s, %s, %s);
                 """
         cur.execute(query, (merchant_name, shop_name, support_chat_id, pg_api_key))
@@ -81,8 +81,8 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = "SELECT * FROM shops WHERE support_chat_id = %s"
+        table_name = os.getenv("ESQL_TABLE_SHOPS")
+        query = f"SELECT * FROM ONLY {table_name} WHERE support_chat_id = %s"
         cur.execute(query, (support_chat_id,))
 
         result = cur.fetchall()
@@ -117,8 +117,8 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = "SELECT * FROM shops WHERE id = %s"
+        table_name = os.getenv("ESQL_TABLE_SHOPS")
+        query = f"SELECT * FROM ONLY {table_name} WHERE id = %s"
         cur.execute(query, (shop_id,))
 
         result = cur.fetchall()
@@ -151,9 +151,9 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = """
-                INSERT INTO shop_keys (shop_name, pg_id, pg_api_key)
+        table_name = os.getenv("ESQL_TABLE_KEYS")
+        query = f"""
+                INSERT INTO {table_name} (shop_name, pg_id, pg_api_key)
                 VALUES (%s, %s, %s);
                 """
         cur.execute(query, (shop_name, pg_id, pg_api_key))
@@ -174,8 +174,8 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = "SELECT * FROM shop_keys WHERE id = %s"
+        table_name = os.getenv("ESQL_TABLE_KEYS")
+        query = f"SELECT * FROM ONLY {table_name} WHERE id = %s"
         cur.execute(query, (shop_key_ref,))
 
         result = cur.fetchall()
@@ -203,9 +203,9 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = """
-                INSERT INTO providers (provider_name, terminal_name, terminal_index, cu_list_id, support_chat_id)
+        table_name = os.getenv("ESQL_TABLE_PROVIDERS")
+        query = f"""
+                INSERT INTO {table_name} (provider_name, terminal_name, terminal_index, cu_list_id, support_chat_id)
                 VALUES (%s, %s, %s, %s, %s);
                 """
         cur.execute(query, (provider_name, terminal_name, terminal_index, cu_list_id, support_chat_id))
@@ -226,8 +226,8 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = "SELECT * FROM providers WHERE terminal_index = %s"
+        table_name = os.getenv("ESQL_TABLE_PROVIDERS")
+        query = f"SELECT * FROM ONLY {table_name} WHERE terminal_index = %s"
         cur.execute(query, (terminal_index,))
 
         result = cur.fetchall()
@@ -258,9 +258,9 @@ class Postgres:
             port=os.getenv('ESQL_PORT')
         )
         cur = conn.cursor()
-
-        query = """
-        INSERT INTO tickets (shop_id, shop_support_message_id, 
+        table_name = os.getenv("ESQL_TABLE_TICKETS")
+        query = f"""
+        INSERT INTO {table_name} (shop_id, shop_support_message_id, 
         provider_id, provider_support_message_id, 
         trx_id, cu_task_id, 
         closed, manual, message_full_text, created_at)
@@ -288,8 +288,8 @@ class Postgres:
         )
 
         cur = conn.cursor()
-
-        query = "SELECT * FROM tickets WHERE closed = %s"
+        table_name = os.getenv("ESQL_TABLE_TICKETS")
+        query = f"SELECT * FROM ONLY {table_name} WHERE closed = %s"
         cur.execute(query, (closed,))
 
         result = cur.fetchall()
@@ -327,8 +327,9 @@ class Postgres:
             port=os.getenv('ESQL_PORT')
         )
         cur = conn.cursor()
-        query = """
-        UPDATE tickets
+        table_name = os.getenv("ESQL_TABLE_TICKETS")
+        query = f"""
+        UPDATE {table_name}
         SET closed = %s
         WHERE id = %s;
         """
