@@ -1,7 +1,7 @@
 from aiogram.types import Message
 import app.external_connections.ops_pa as ops_pa
 from app.external_connections.postgres import POSTGRES, PostgresShop
-from bot.request_state_machines.create_task.India import UPI, IMPS
+from bot.request_state_machines.create_task.India import UPI, UPINEO, IMPS
 
 
 # Check trx exists
@@ -22,6 +22,10 @@ async def run_state_machine(message: Message, transaction_id: str, shops: list[P
 
     match pg_answer.paymentMethod:
         case "UPI":
+            return await UPI.run_state(message, pg_answer, shop, message_full_text)
+        case "UPINEO":
+            return await UPINEO.run_state(message, pg_answer, shop, message_full_text)
+        case "UPIINTENT":
             return await UPI.run_state(message, pg_answer, shop, message_full_text)
         case "IMPS":
             return await IMPS.run_state(message, pg_answer, shop, message_full_text)
