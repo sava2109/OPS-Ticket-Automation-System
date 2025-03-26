@@ -7,13 +7,11 @@ from app.external_connections.postgres import POSTGRES, PostgresShop
 async def beh_send_auto_ticket(message: Message, trx_details: PGAnswer, shop: PostgresShop, message_full_text:str) -> bool:
     # Checker for screenshot_url exists
     if message.content_type != 'photo':
-        await message.reply("@Serggiant, have a look")
-        print('no screenshot')
+        #await message.reply("@Serggiant, have a look")
         return False
     screenshot_url = message.photo[-1].file_id
     if not screenshot_url:
-        await message.reply("@Serggiant, have a look")
-        print('no screenshot')
+        #await message.reply("@Serggiant, have a look")
         return False
 
     # Send message to provider chat
