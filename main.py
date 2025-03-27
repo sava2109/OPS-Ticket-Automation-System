@@ -18,10 +18,10 @@ async def start_all():
     bot_task = asyncio.create_task(run_bot())
 
     # Процесс с машиной состояний
-    #ticket_engine_task = asyncio.create_task(run_trx_state_machine())
+    ticket_engine_task = asyncio.create_task(run_trx_state_machine())
 
     await asyncio.gather(api_task, bot_task,
-                         #ticket_engine_task
+                         ticket_engine_task
                          )
 
 if __name__ == "__main__":
