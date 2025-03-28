@@ -98,7 +98,7 @@ async def set_dev_status(trx_id: str, status: str) -> str:
         print(f"[check_status] Error: {e}")
         return None
 async def set_sandbox_status(trx_id: str, status: str) -> str:
-    url = f"https://callbacks-demo.tranzify.app/handler/manual"
+    url = f"https://callbacks-test.opstyr.net/handler/manual"
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer zZMgnWeNJbS54g9T0Q7rk8hqzJ',
