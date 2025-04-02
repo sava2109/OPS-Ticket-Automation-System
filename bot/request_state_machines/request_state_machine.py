@@ -15,6 +15,7 @@ async def run_state_machine(message: Message, transaction_id: str, shops: list[P
             shop = possible_shop
             break
     if shop is None:
+        print(f"TRX DOESN'T EXISTS: id:{transaction_id}, shop:{shops}")
         await message.reply(f"{message_full_text}\n"
                             f"This transaction ID doesn't exists\n"
                             f"Try again with correct OPS transaction ID inside")

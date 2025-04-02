@@ -1,3 +1,4 @@
+import decimal
 from enum import Enum
 
 import requests
@@ -58,6 +59,48 @@ async def check_status(shop_api_key: str, trx_id: str) -> PGAnswer | None:
             )
         else:
             return None
+
+    except Exception as e:
+        print(f"[check_status] Error: {e}")
+        return None
+
+async def create_trx(paymentMethod:str, amount:decimal):
+    shop_api_key = "6BZqhfhEVnq67IqjigRt2Kvs8qAu4BH9"
+    url = f"https://app.inops.net/api/v1/payments"
+    headers = {
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {shop_api_key}'
+    }
+
+    payload = {
+        "paymentType": "DEPOSIT",
+        "paymentMethod": "UPI",
+        "amount": 500.00,
+        "currency": "INR",
+        "description": "Funding the account number 12345",
+        "customer": {
+            "referenceId": "VIP_customer_12345",
+            "firstName": "Yuji",
+            "lastName": "Mihn",
+            "email": "provider@email.com",
+            "phone": "788 2615374",
+        },
+        "returnUrl": "https://example.com",
+        "webhookUrl": "https://webhook.site/b1772428-b470-4e85-8c08-81b3bb7ef85a"
+    }
+
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url, headers=headers)
+            data = response.json()
+
+        status = int(data.get('status', 0))
+
+        if status == 200 and 'result' in data:
+            result = data['result']
+            return result
+        else:
+            return "None"
 
     except Exception as e:
         print(f"[check_status] Error: {e}")
