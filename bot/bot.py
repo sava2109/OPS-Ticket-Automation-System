@@ -15,4 +15,5 @@ async def run_bot():
     dp.include_routers(setup_router,
                        test_router,
                        transaction_router)
+    print("polling")
     await dp.start_polling(bot)

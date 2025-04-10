@@ -11,6 +11,7 @@ router = Router()
 
 @router.message()
 async def detect_message(message: Message):
+    print(message.photo[-1].file_id)
     raw_text = None
     if message.caption != None:
         raw_text = str(message.caption)

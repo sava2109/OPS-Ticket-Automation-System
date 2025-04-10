@@ -20,7 +20,8 @@ async def start_all():
     # Процесс с машиной состояний
     ticket_engine_task = asyncio.create_task(run_trx_state_machine())
 
-    await asyncio.gather(api_task, bot_task,
+    await asyncio.gather(api_task,
+                         bot_task,
                          ticket_engine_task
                          )
 

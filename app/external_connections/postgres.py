@@ -89,6 +89,7 @@ class Postgres:
 
         cur.close()
         conn.close()
+
         if result == None:
             return None
 
